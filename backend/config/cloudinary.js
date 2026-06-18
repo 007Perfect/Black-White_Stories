@@ -1,5 +1,5 @@
 const cloudinary = require('cloudinary').v2;
-const { CloudinaryStorage } = require('multer-storage-cloudinary');
+// Removed CloudinaryStorage
 const multer = require('multer');
 const dotenv = require('dotenv');
 
@@ -11,14 +11,7 @@ cloudinary.config({
   api_secret: process.env.CLOUDINARY_API_SECRET
 });
 
-const storage = new CloudinaryStorage({
-  cloudinary: cloudinary,
-  params: {
-    folder: 'studiogallery',
-    allowed_formats: ['jpg', 'png', 'jpeg', 'webp'],
-    transformation: [{ quality: 'auto', fetch_format: 'auto' }]
-  }
-});
+const storage = multer.memoryStorage();
 
 const upload = multer({ 
   storage: storage,

@@ -19,12 +19,39 @@ exports.getByCategory = async (req, res, next) => {
     }
 };
 
+const { cloudinary } = require('../config/cloudinary');
+
 exports.upload = async (req, res, next) => {
     try {
         if (!req.file) {
             return res.status(400).json({ error: 'No image file provided' });
         }
-        const newImage = await imagesService.uploadImage(req.file, req.body);
+
+        // Upload to Cloudinary using upload_stream
+        const uploadResult = await new Promise((resolve, reject) => {
+            const stream = cloudinary.uploader.upload_stream(
+                {
+                    folder: 'studiogallery',
+                    allowed_formats: ['jpg', 'png', 'jpeg', 'webp'],
+                    transformation: [{ quality: 'auto', fetch_format: 'auto' }]
+                },
+                (error, result) => {
+                    if (error) return reject(error);
+                    resolve(result);
+                }
+            );
+            stream.end(req.file.buffer);
+        });
+
+        // Mock req.file for existing service
+        const fileData = {
+            path: uploadResult.secure_url,
+            filename: uploadResult.public_id,
+            width: uploadResult.width,
+            height: uploadResult.height
+        };
+
+        const newImage = await imagesService.uploadImage(fileData, req.body);
         res.json(newImage);
     } catch (err) {
         next(err);
