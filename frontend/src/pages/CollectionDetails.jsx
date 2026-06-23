@@ -234,25 +234,25 @@ const CollectionDetails = () => {
           
           <div className="relative z-20 text-center px-4 max-w-5xl mx-auto mt-20">
             <motion.div variants={staggerContainer} initial="hidden" animate="visible">
-              <motion.h1 className="text-6xl md:text-8xl lg:text-9xl font-heading font-bold text-background tracking-wider mb-4 uppercase flex justify-center overflow-hidden">
+              <motion.h1 className="text-4xl sm:text-5xl md:text-8xl lg:text-9xl font-heading font-bold text-background tracking-wider mb-4 uppercase flex justify-center overflow-hidden">
                 {Array.from(currentData.heroTitle).map((letter, i) => (
                   <motion.span key={i} variants={letterVariant} className="inline-block">
                     {letter}
                   </motion.span>
                 ))}
               </motion.h1>
-              <motion.p variants={fadeUpVariant} className="text-accent text-xl md:text-2xl font-light tracking-widest mb-12 uppercase">
+              <motion.p variants={fadeUpVariant} className="text-accent text-lg sm:text-xl md:text-2xl font-light tracking-widest mb-12 uppercase">
                 {currentData.heroSubtitle}
               </motion.p>
               
-              <motion.div variants={fadeUpVariant} className="flex flex-col sm:flex-row justify-center gap-6">
+              <motion.div variants={fadeUpVariant} className="flex flex-col sm:flex-row justify-center gap-4 sm:gap-6 px-4 sm:px-0 w-full">
                 <Magnetic>
-                  <button onClick={() => window.scrollTo({ top: window.innerHeight, behavior: 'smooth' })} className="bg-background text-primary px-10 py-4 rounded-full text-sm font-semibold uppercase tracking-widest hover:bg-gray-200 hover:scale-105 transition-all duration-300">
+                  <button onClick={() => window.scrollTo({ top: window.innerHeight, behavior: 'smooth' })} className="bg-background text-primary w-full sm:w-auto px-10 py-4 rounded-full text-sm font-semibold uppercase tracking-widest hover:bg-gray-200 hover:scale-105 transition-all duration-300 block text-center">
                     Explore Gallery
                   </button>
                 </Magnetic>
                 <Magnetic>
-                  <button onClick={handleWhatsAppInquiry} className="bg-transparent border border-[#D4AF37] text-[#D4AF37] px-10 py-4 rounded-full text-sm font-semibold uppercase tracking-widest hover:bg-[#D4AF37] hover:text-primary hover:scale-105 transition-all duration-300 shadow-[0_0_15px_rgba(212,175,55,0.2)] hover:shadow-[0_0_30px_rgba(212,175,55,0.4)]">
+                  <button onClick={handleWhatsAppInquiry} className="bg-transparent border border-[#D4AF37] text-[#D4AF37] w-full sm:w-auto px-10 py-4 rounded-full text-sm font-semibold uppercase tracking-widest hover:bg-[#D4AF37] hover:text-primary hover:scale-105 transition-all duration-300 shadow-[0_0_15px_rgba(212,175,55,0.2)] hover:shadow-[0_0_30px_rgba(212,175,55,0.4)] block text-center">
                     Inquire Now
                   </button>
                 </Magnetic>
@@ -266,7 +266,7 @@ const CollectionDetails = () => {
           <div className="max-w-4xl mx-auto px-4 text-center">
              <motion.p 
                initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-50px" }} variants={fadeUpVariant}
-               className="text-gray-300 text-xl md:text-2xl font-light leading-relaxed"
+               className="text-gray-300 text-lg sm:text-xl md:text-2xl font-light leading-relaxed"
              >
                {currentData.overviewDesc}
              </motion.p>
@@ -279,8 +279,8 @@ const CollectionDetails = () => {
         <section className="py-20 bg-primary relative z-10">
           <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUpVariant} className="mb-16 text-center">
-              <h2 className="text-5xl md:text-6xl font-heading font-bold mb-4">Featured Moments</h2>
-              <p className="text-xl text-gray-400 font-light tracking-wide">A glimpse into our finest work.</p>
+              <h2 className="text-4xl sm:text-5xl md:text-6xl font-heading font-bold mb-4">Featured Moments</h2>
+              <p className="text-lg sm:text-xl text-gray-400 font-light tracking-wide">A glimpse into our finest work.</p>
             </motion.div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {featuredImages.map((img, index) => (
@@ -317,13 +317,13 @@ const CollectionDetails = () => {
         {/* ========================================== */}
         <section className="py-32 bg-secondary border-y border-gray-800/50 relative z-10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div ref={counterRef} variants={staggerContainer} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-50px" }} className="grid grid-cols-2 md:grid-cols-4 gap-12 text-center">
+            <motion.div ref={counterRef} variants={staggerContainer} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-50px" }} className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 text-center">
               {currentData.stats.map((stat, idx) => (
                 <motion.div key={idx} variants={fadeUpVariant} className="group cursor-default">
-                  <h4 className="text-6xl md:text-7xl font-heading font-bold text-transparent bg-clip-text bg-gradient-to-br from-[#D4AF37] to-yellow-600 mb-4 drop-shadow-[0_0_15px_rgba(212,175,55,0.2)] group-hover:drop-shadow-[0_0_25px_rgba(212,175,55,0.4)] transition-all duration-500">
+                  <h4 className="text-4xl sm:text-5xl md:text-7xl font-heading font-bold text-transparent bg-clip-text bg-gradient-to-br from-[#D4AF37] to-yellow-600 mb-2 sm:mb-4 drop-shadow-[0_0_15px_rgba(212,175,55,0.2)] group-hover:drop-shadow-[0_0_25px_rgba(212,175,55,0.4)] transition-all duration-500">
                     {counterInView ? <CountUp end={stat.num} duration={2.5} suffix={stat.suffix} /> : "0"}
                   </h4>
-                  <p className="text-sm text-gray-400 uppercase tracking-[0.2em]">{stat.label}</p>
+                  <p className="text-[10px] sm:text-sm text-gray-400 uppercase tracking-[0.2em]">{stat.label}</p>
                 </motion.div>
               ))}
             </motion.div>
@@ -338,8 +338,8 @@ const CollectionDetails = () => {
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#D4AF37]/5 rounded-full blur-[150px] pointer-events-none" />
           
           <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative">
-            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUpVariant} className="mb-20 text-center">
-              <h2 className="text-5xl md:text-6xl font-heading font-bold mb-4">Signature Work</h2>
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUpVariant} className="mb-12 sm:mb-20 text-center">
+              <h2 className="text-4xl sm:text-5xl md:text-6xl font-heading font-bold mb-4">Signature Work</h2>
             </motion.div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -377,7 +377,7 @@ const CollectionDetails = () => {
             <ImageWithFallback src={currentData.bannerImage} alt="Banner Parallax" className="absolute inset-0 w-full h-full object-cover" fallbackSrc={fallbackUrl} collectionName={configKey} />
           </motion.div>
           <div className="relative z-20 text-center px-4">
-            <motion.h2 initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 1, ease: "easeOut" }} className="text-5xl md:text-7xl lg:text-8xl font-heading font-bold text-background drop-shadow-xl uppercase tracking-wide">
+            <motion.h2 initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 1, ease: "easeOut" }} className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-heading font-bold text-background drop-shadow-xl uppercase tracking-wide">
               Every Frame <br/> Tells A Story
             </motion.h2>
           </div>
@@ -395,17 +395,17 @@ const CollectionDetails = () => {
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-[#D4AF37]/10 via-transparent to-transparent opacity-50 z-0 pointer-events-none" />
           
           <div className="max-w-4xl mx-auto px-4 relative z-20 text-center">
-            <motion.h2 initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUpVariant} className="text-5xl md:text-7xl font-heading font-bold mb-12 text-background">
+            <motion.h2 initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUpVariant} className="text-4xl sm:text-5xl md:text-7xl font-heading font-bold mb-12 text-background">
               Let's Create Something Beautiful
             </motion.h2>
-            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUpVariant} className="flex flex-col sm:flex-row justify-center gap-6">
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUpVariant} className="flex flex-col sm:flex-row justify-center gap-4 sm:gap-6 w-full px-4 sm:px-0">
               <Magnetic>
-                <button onClick={handleWhatsAppInquiry} className="bg-[#D4AF37] text-primary px-12 py-5 rounded-full text-sm font-semibold uppercase tracking-widest hover:bg-yellow-500 hover:scale-105 transition-all duration-300 shadow-[0_0_20px_rgba(212,175,55,0.3)] hover:shadow-[0_0_40px_rgba(212,175,55,0.6)]">
+                <button onClick={handleWhatsAppInquiry} className="bg-[#D4AF37] text-primary w-full sm:w-auto px-12 py-5 rounded-full text-sm font-semibold uppercase tracking-widest hover:bg-yellow-500 hover:scale-105 transition-all duration-300 shadow-[0_0_20px_rgba(212,175,55,0.3)] hover:shadow-[0_0_40px_rgba(212,175,55,0.6)] block text-center">
                   WhatsApp
                 </button>
               </Magnetic>
               <Magnetic>
-                <Link to="/contact" className="bg-transparent border border-gray-500 text-background px-12 py-5 rounded-full text-sm font-semibold uppercase tracking-widest hover:border-white hover:bg-white/5 hover:scale-105 transition-all duration-300 inline-block">
+                <Link to="/contact" className="bg-transparent border border-gray-500 text-background w-full sm:w-auto px-12 py-5 rounded-full text-sm font-semibold uppercase tracking-widest hover:border-white hover:bg-white/5 hover:scale-105 transition-all duration-300 block text-center">
                   Contact Us
                 </Link>
               </Magnetic>

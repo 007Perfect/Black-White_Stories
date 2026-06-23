@@ -173,13 +173,13 @@ const Dashboard = () => {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="relative bg-[#102347] border border-white/5 rounded-[32px] p-10 lg:p-14 mb-10 overflow-hidden shadow-2xl"
+        className="relative bg-[#102347] border border-white/5 rounded-[32px] p-6 sm:p-10 lg:p-14 mb-10 overflow-hidden shadow-2xl"
       >
         <div className="absolute inset-0 bg-gradient-to-r from-[#D4AF37]/5 to-transparent pointer-events-none" />
         <div className="absolute -top-40 -right-40 w-[500px] h-[500px] bg-[#D4AF37]/10 rounded-full blur-[100px] pointer-events-none" />
         
         <div className="relative z-10 max-w-3xl">
-          <h1 className="text-4xl md:text-5xl font-heading text-white mb-4">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-heading text-white mb-4">
             Welcome Back, <span className="text-[#D4AF37]">Admin</span>
           </h1>
           <p className="text-lg text-[#A8B3CF] font-light leading-relaxed max-w-2xl">
@@ -351,15 +351,15 @@ const Dashboard = () => {
         <h2 className="text-xs uppercase tracking-[0.2em] text-[#A8B3CF] font-bold mb-6 ml-2">Yearly Overview</h2>
         <motion.div 
           initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.8 }}
-          className="bg-[#102347] border border-white/5 rounded-[24px] p-8 flex flex-col hover:border-white/10 transition-all duration-300"
+          className="bg-[#102347] border border-white/5 rounded-[24px] p-4 sm:p-8 flex flex-col hover:border-white/10 transition-all duration-300 overflow-x-auto"
         >
-          <div className="flex justify-between items-center mb-8">
+          <div className="flex justify-between items-center mb-8 min-w-[500px]">
             <h3 className="text-lg font-heading font-medium text-white tracking-wide">Upload Activity</h3>
             <span className="text-[10px] text-[#D4AF37] uppercase tracking-widest font-semibold bg-[#D4AF37]/10 px-3 py-1.5 rounded-full border border-[#D4AF37]/20">2026</span>
           </div>
           
           {/* Reduced height by 50% (h-72 to h-36) */}
-          <div className="h-40 flex items-end justify-between space-x-2 md:space-x-6 mt-auto px-2">
+          <div className="h-40 flex items-end justify-between space-x-2 md:space-x-6 mt-auto px-2 min-w-[500px]">
             {stats.activityGraph && stats.activityGraph.length > 0 ? stats.activityGraph.map((val, i) => {
               const max = Math.max(...stats.activityGraph) || 1;
               return (
@@ -378,7 +378,7 @@ const Dashboard = () => {
             }) : <div className="text-[#A8B3CF] w-full text-center py-10 font-light">No data available</div>}
           </div>
           
-          <div className="flex justify-between text-[10px] text-[#A8B3CF] uppercase tracking-widest mt-6 font-semibold border-t border-white/5 pt-6 px-2">
+          <div className="flex justify-between text-[10px] text-[#A8B3CF] uppercase tracking-widest mt-6 font-semibold border-t border-white/5 pt-6 px-2 min-w-[500px]">
             <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span>
             <span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span>
           </div>

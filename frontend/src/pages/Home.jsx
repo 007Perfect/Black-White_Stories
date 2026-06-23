@@ -180,27 +180,27 @@ const Home = () => {
           >
             <motion.h1 
               variants={fadeUpVariant}
-              className="text-5xl md:text-8xl font-heading font-bold text-background tracking-wide leading-tight mb-6"
+              className="text-4xl md:text-6xl lg:text-8xl font-heading font-bold text-background tracking-wide leading-tight mb-6"
             >
               Capturing Stories <br/> 
               <span className="text-accent italic font-light">That Last Forever</span>
             </motion.h1>
-            <motion.div variants={fadeUpVariant} className="flex justify-center items-center gap-6 mb-12">
-              <span className="text-sm md:text-lg text-gray-300 uppercase tracking-[0.2em]">Wedding</span>
+            <motion.div variants={fadeUpVariant} className="flex flex-wrap justify-center items-center gap-3 sm:gap-6 mb-12">
+              <span className="text-xs sm:text-sm md:text-lg text-gray-300 uppercase tracking-[0.2em]">Wedding</span>
               <span className="w-1.5 h-1.5 rounded-full bg-accent"></span>
-              <span className="text-sm md:text-lg text-gray-300 uppercase tracking-[0.2em]">Portrait</span>
+              <span className="text-xs sm:text-sm md:text-lg text-gray-300 uppercase tracking-[0.2em]">Portrait</span>
               <span className="w-1.5 h-1.5 rounded-full bg-accent"></span>
-              <span className="text-sm md:text-lg text-gray-300 uppercase tracking-[0.2em]">Corporate</span>
+              <span className="text-xs sm:text-sm md:text-lg text-gray-300 uppercase tracking-[0.2em]">Corporate</span>
             </motion.div>
             
-            <motion.div variants={fadeUpVariant} className="flex flex-col sm:flex-row justify-center gap-6">
+            <motion.div variants={fadeUpVariant} className="flex flex-col sm:flex-row justify-center gap-4 sm:gap-6 w-full px-4 sm:px-0">
               <Magnetic>
-                <Link to="/gallery" className="bg-background text-primary px-10 py-4 rounded-full text-sm font-semibold uppercase tracking-widest hover:bg-gray-200 transition duration-300">
+                <Link to="/gallery" className="bg-background text-primary w-full sm:w-auto px-10 py-4 rounded-full text-sm font-semibold uppercase tracking-widest hover:bg-gray-200 transition duration-300 block text-center">
                   View Portfolio
                 </Link>
               </Magnetic>
               <Magnetic>
-                <a href="https://wa.me/919347581733" target="_blank" rel="noopener noreferrer" className="bg-transparent border border-gray-500 text-background px-10 py-4 rounded-full text-sm font-semibold uppercase tracking-widest hover:border-accent hover:text-accent transition duration-300">
+                <a href="https://wa.me/919347581733" target="_blank" rel="noopener noreferrer" className="bg-transparent border border-gray-500 text-background w-full sm:w-auto px-10 py-4 rounded-full text-sm font-semibold uppercase tracking-widest hover:border-accent hover:text-accent transition duration-300 block text-center">
                   Book Inquiry
                 </a>
               </Magnetic>
@@ -232,7 +232,7 @@ const Home = () => {
               variants={staggerContainer}
               className="lg:w-1/2"
             >
-              <motion.h2 variants={fadeUpVariant} className="text-5xl font-heading font-bold mb-8 leading-tight">
+              <motion.h2 variants={fadeUpVariant} className="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold mb-8 leading-tight">
                 Mastering the Art of <br/><span className="italic text-accent font-light">Light & Shadow</span>
               </motion.h2>
               <motion.p variants={fadeUpVariant} className="text-gray-600 text-lg mb-6 leading-relaxed font-light">
@@ -242,7 +242,7 @@ const Home = () => {
                 Our approach blends raw photojournalism with fine-art aesthetics, ensuring that every image tells a unique, authentic story worth preserving.
               </motion.p>
               
-              <motion.div ref={counterRef} variants={fadeUpVariant} className="grid grid-cols-2 md:grid-cols-4 gap-8">
+              <motion.div ref={counterRef} variants={fadeUpVariant} className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
                 <div>
                   <h4 className="text-4xl font-heading font-bold text-accent">
                     {counterInView ? <CountUp end={10} duration={2.5} suffix="+" /> : "0"}
@@ -311,7 +311,7 @@ const Home = () => {
             <motion.h2 
               initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }}
               variants={staggerContainer}
-              className="text-5xl md:text-7xl font-heading font-bold text-background mb-6 flex justify-center flex-wrap gap-x-4"
+              className="text-4xl md:text-6xl lg:text-7xl font-heading font-bold text-background mb-6 flex justify-center flex-wrap gap-x-2 sm:gap-x-4"
             >
               {Array.from("Our Expertise").map((letter, i) => (
                 <motion.span key={i} variants={fadeUpVariant} className={letter === ' ' ? 'w-4' : ''}>
@@ -345,7 +345,7 @@ const Home = () => {
         <div className="max-w-5xl mx-auto px-4 text-center">
           <motion.h2 
             initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUpVariant}
-            className="text-4xl md:text-5xl font-heading font-bold text-background mb-16"
+            className="text-3xl md:text-5xl font-heading font-bold text-background mb-12 sm:mb-16"
           >
             Client Stories
           </motion.h2>
@@ -386,21 +386,21 @@ const Home = () => {
         <div className="max-w-4xl mx-auto px-4 relative z-20 text-center">
           <motion.h2 
             initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUpVariant}
-            className="text-5xl md:text-7xl font-heading font-bold mb-8 text-background"
+            className="text-4xl md:text-6xl lg:text-7xl font-heading font-bold mb-8 text-background"
           >
             Let's Tell Your Story
           </motion.h2>
           <motion.div 
             initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUpVariant}
-            className="flex flex-col sm:flex-row justify-center gap-6 mt-12"
+            className="flex flex-col sm:flex-row justify-center gap-4 sm:gap-6 mt-12 px-4 sm:px-0 w-full"
           >
             <Magnetic>
-              <Link to="/contact" className="bg-accent text-primary px-10 py-4 rounded-full text-sm font-semibold uppercase tracking-widest hover:bg-yellow-500 transition duration-300 inline-block">
+              <Link to="/contact" className="bg-accent text-primary w-full sm:w-auto px-10 py-4 rounded-full text-sm font-semibold uppercase tracking-widest hover:bg-yellow-500 transition duration-300 block text-center">
                 Contact Us
               </Link>
             </Magnetic>
             <Magnetic>
-              <a href="https://wa.me/919347581733" target="_blank" rel="noopener noreferrer" className="bg-transparent border border-gray-400 text-background px-10 py-4 rounded-full text-sm font-semibold uppercase tracking-widest hover:border-white transition duration-300 inline-block">
+              <a href="https://wa.me/919347581733" target="_blank" rel="noopener noreferrer" className="bg-transparent border border-gray-400 text-background w-full sm:w-auto px-10 py-4 rounded-full text-sm font-semibold uppercase tracking-widest hover:border-white transition duration-300 block text-center">
                 WhatsApp
               </a>
             </Magnetic>

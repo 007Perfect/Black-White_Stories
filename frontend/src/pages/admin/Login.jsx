@@ -43,7 +43,7 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen w-full flex flex-col items-center justify-center bg-gradient-to-br from-[#06122B] via-[#0A1733] to-[#0E1A35] relative font-sans px-4 py-12 overflow-hidden">
+    <div className="min-h-[100dvh] w-full flex flex-col items-center justify-center bg-gradient-to-br from-[#06122B] via-[#0A1733] to-[#0E1A35] relative font-sans px-4 py-8 sm:py-12 overflow-hidden">
       
       {/* Vignette & Radial Glow */}
       <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,_transparent_0%,_#06122B_150%)]" />
@@ -61,12 +61,12 @@ const Login = () => {
         variants={containerVariants}
         initial="hidden"
         animate="visible"
-        className="w-full max-w-[500px] bg-[#0E1A35]/60 backdrop-blur-xl border border-white/[0.08] p-8 sm:p-12 rounded-[24px] shadow-[0_40px_80px_rgba(0,0,0,0.5)] relative z-10 flex flex-col items-center"
+        className="w-full max-w-[500px] bg-[#0E1A35]/60 backdrop-blur-xl border border-white/[0.08] p-6 sm:p-12 rounded-[24px] shadow-[0_40px_80px_rgba(0,0,0,0.5)] relative z-10 flex flex-col items-center"
       >
         {/* Logo */}
         <motion.div variants={itemVariants} className="text-center mb-8">
           <Link to="/" className="inline-block group">
-            <h1 className="text-5xl font-heading font-normal text-white tracking-widest transition-opacity duration-500 group-hover:opacity-80">
+            <h1 className="text-4xl sm:text-5xl font-heading font-normal text-white tracking-widest transition-opacity duration-500 group-hover:opacity-80">
               B&W<span className="text-[#D4AF37]">.</span>
             </h1>
           </Link>
@@ -101,7 +101,7 @@ const Login = () => {
               onFocus={() => setFocusedInput('email')}
               onBlur={() => setFocusedInput(null)}
               placeholder="Email Address"
-              className={`w-full h-[60px] rounded-[16px] bg-[#122143]/80 border ${focusedInput === 'email' ? 'border-[#D4AF37] shadow-[0_0_15px_rgba(212,175,55,0.15)]' : 'border-white/5'} text-white placeholder-[#9CA3AF]/60 pl-[52px] pr-5 focus:outline-none transition-all duration-300 font-light text-[15px]`}
+              className={`w-full h-[60px] rounded-[16px] bg-[#122143]/80 border ${focusedInput === 'email' ? 'border-[#D4AF37] shadow-[0_0_15px_rgba(212,175,55,0.15)]' : 'border-white/5'} text-white placeholder-[#9CA3AF]/60 pl-[52px] pr-5 focus:outline-none transition-all duration-300 font-light text-base`}
               required
             />
           </div>
@@ -118,7 +118,7 @@ const Login = () => {
               onFocus={() => setFocusedInput('password')}
               onBlur={() => setFocusedInput(null)}
               placeholder="Password"
-              className={`w-full h-[60px] rounded-[16px] bg-[#122143]/80 border ${focusedInput === 'password' ? 'border-[#D4AF37] shadow-[0_0_15px_rgba(212,175,55,0.15)]' : 'border-white/5'} text-white placeholder-[#9CA3AF]/60 pl-[52px] pr-5 focus:outline-none transition-all duration-300 font-light text-[15px]`}
+              className={`w-full h-[60px] rounded-[16px] bg-[#122143]/80 border ${focusedInput === 'password' ? 'border-[#D4AF37] shadow-[0_0_15px_rgba(212,175,55,0.15)]' : 'border-white/5'} text-white placeholder-[#9CA3AF]/60 pl-[52px] pr-5 focus:outline-none transition-all duration-300 font-light text-base`}
               required
             />
           </div>

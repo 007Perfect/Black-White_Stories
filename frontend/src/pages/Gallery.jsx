@@ -3,6 +3,7 @@ import axios from 'axios';
 import Masonry from 'react-masonry-css';
 import Lightbox from 'yet-another-react-lightbox';
 import 'yet-another-react-lightbox/styles.css';
+import Zoom from 'yet-another-react-lightbox/plugins/zoom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import InfiniteScroll from 'react-infinite-scroll-component';
@@ -167,7 +168,7 @@ const Gallery = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="text-5xl md:text-7xl font-heading font-bold text-background mb-6"
+            className="text-4xl md:text-5xl lg:text-7xl font-heading font-bold text-background mb-6"
           >
             Portfolio
           </motion.h1>
@@ -276,6 +277,8 @@ const Gallery = () => {
           slides={slides}
           open={lightboxIndex >= 0}
           close={() => setLightboxIndex(-1)}
+          plugins={[Zoom]}
+          zoom={{ maxZoomPixelRatio: 3, scrollToZoom: true }}
         />
       )}
     </div>

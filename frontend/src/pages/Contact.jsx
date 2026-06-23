@@ -17,7 +17,7 @@ const FloatingInput = ({ type, name, label, required, value, onChange }) => (
       value={value}
       onChange={onChange}
       required={required}
-      className="block w-full px-0 py-3 text-background bg-transparent border-0 border-b-2 border-gray-600 appearance-none focus:outline-none focus:ring-0 focus:border-accent peer transition-colors duration-300"
+      className="block w-full px-0 py-4 text-background bg-transparent border-0 border-b-2 border-gray-600 appearance-none focus:outline-none focus:ring-0 focus:border-accent peer transition-colors duration-300"
       placeholder=" "
     />
     <label
@@ -78,7 +78,7 @@ const Contact = () => {
           initial="hidden" animate="visible" variants={fadeUpVariant}
           className="lg:w-1/2"
         >
-          <h1 className="text-5xl md:text-7xl font-heading font-bold text-background mb-6 leading-tight">
+          <h1 className="text-4xl sm:text-5xl md:text-7xl font-heading font-bold text-background mb-6 leading-tight">
             Let's create something <span className="italic text-accent font-light">beautiful.</span>
           </h1>
           <p className="text-gray-400 text-lg font-light leading-relaxed mb-8 max-w-md">
@@ -96,7 +96,7 @@ const Contact = () => {
           initial={{ opacity: 0, x: 50 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8, delay: 0.2 }}
           className="lg:w-1/2 w-full"
         >
-          <div className="glass-dark p-8 md:p-12 rounded-2xl relative overflow-hidden">
+          <div className="glass-dark p-6 sm:p-8 md:p-12 rounded-2xl relative overflow-hidden">
             {isSuccess ? (
               <motion.div 
                 initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }}
@@ -125,7 +125,7 @@ const Contact = () => {
                     rows="4"
                     value={formData.message}
                     onChange={handleChange}
-                    className="block w-full px-0 py-3 text-background bg-transparent border-0 border-b-2 border-gray-600 appearance-none focus:outline-none focus:ring-0 focus:border-accent peer transition-colors duration-300 resize-none"
+                    className="block w-full px-0 py-4 text-background bg-transparent border-0 border-b-2 border-gray-600 appearance-none focus:outline-none focus:ring-0 focus:border-accent peer transition-colors duration-300 resize-none"
                     placeholder=" "
                   ></textarea>
                   <label
@@ -140,7 +140,7 @@ const Contact = () => {
                   <button 
                     type="submit" 
                     disabled={isSubmitting}
-                    className="w-full bg-background text-primary py-4 rounded-sm font-semibold tracking-widest uppercase hover:bg-accent transition-colors duration-300 disabled:opacity-50"
+                    className="w-full bg-background text-primary py-5 sm:py-4 rounded-sm font-semibold tracking-widest uppercase hover:bg-accent transition-colors duration-300 disabled:opacity-50"
                   >
                     {isSubmitting ? 'Sending...' : 'Send Inquiry'}
                   </button>

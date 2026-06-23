@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import Magnetic from './Magnetic';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 
 const Navbar = () => {
   const location = useLocation();
@@ -67,35 +67,59 @@ const Navbar = () => {
             </Magnetic>
           </div>
 
-          <div className="flex items-center md:hidden">
+          <div className="flex items-center md:hidden relative z-[60]">
             <button 
               onClick={() => setIsOpen(!isOpen)} 
-              className="text-background hover:text-accent focus:outline-none"
+              className="text-background hover:text-accent focus:outline-none p-2 -mr-2"
               aria-expanded={isOpen}
               aria-label={isOpen ? "Close menu" : "Open menu"}
             >
-              {isOpen ? <X size={28} /> : <Menu size={28} />}
+              {isOpen ? <X size={32} /> : <Menu size={32} />}
             </button>
           </div>
         </div>
       </div>
 
       {/* Mobile menu */}
-      {isOpen && (
-        <motion.div 
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="md:hidden glass-dark absolute top-full left-0 w-full pb-4 px-4 shadow-xl"
-        >
-          <div className="flex flex-col space-y-6 pt-4">
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div 
+            initial={{ opacity: 0, y: "-100%" }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: "-100%" }}
+            transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
+            className="md:hidden absolute top-0 left-0 w-full h-[100dvh] bg-black/95 backdrop-blur-xl flex flex-col items-center justify-center space-y-8 z-[55]"
+          >
             {navLinks.map((link, i) => (
-              <Link key={i} to={link.path} onClick={() => setIsOpen(false)} className="text-gray-300 uppercase tracking-widest text-lg hover:text-accent transition duration-300">
-                {link.name}
-              </Link>
+              <motion.div 
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 20 }}
+                transition={{ delay: 0.2 + i * 0.1, duration: 0.5 }}
+              >
+                <Link 
+                  to={link.path} 
+                  onClick={() => setIsOpen(false)} 
+                  className={`text-2xl uppercase tracking-widest font-light hover:text-accent transition duration-300 ${location.pathname === link.path ? 'text-accent' : 'text-gray-300'}`}
+                >
+                  {link.name}
+                </Link>
+              </motion.div>
             ))}
-          </div>
-        </motion.div>
-      )}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 20 }}
+              transition={{ delay: 0.2 + navLinks.length * 0.1, duration: 0.5 }}
+            >
+              <a href="https://wa.me/919347581733" onClick={() => setIsOpen(false)} target="_blank" rel="noopener noreferrer" className="bg-background text-primary px-10 py-4 rounded-full text-sm font-semibold tracking-widest uppercase hover:bg-accent hover:text-primary transition duration-300 inline-block mt-4" aria-label="Inquire via WhatsApp">
+                Inquire Now
+              </a>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.nav>
   );
 };
