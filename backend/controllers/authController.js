@@ -12,11 +12,13 @@ exports.login = async (req, res, next) => {
     try {
         const token = await authService.loginAdmin(email, password);
         
+        const isProduction = process.env.NODE_ENV === 'production';
+        
         // Improvement 3: JWT Cookie Migration
         res.cookie('jwt', token, {
             httpOnly: true,
-            secure: true,
-            sameSite: 'none',
+            secure: isProduction,
+            sameSite: isProduction ? 'none' : 'lax',
             maxAge: 5 * 24 * 60 * 60 * 1000 // 5 days
         });
 
