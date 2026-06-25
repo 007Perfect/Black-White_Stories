@@ -18,8 +18,14 @@ const app = express();
 
 // Middleware
 app.use(helmet());
+const allowedOrigins = [
+    'http://localhost:5173',
+    process.env.FRONTEND_URL,
+    process.env.CORS_ORIGIN
+].filter(Boolean);
+
 const corsOptions = {
-    origin: process.env.FRONTEND_URL || process.env.CORS_ORIGIN || 'http://localhost:5173',
+    origin: allowedOrigins,
     optionsSuccessStatus: 200,
     credentials: true
 };

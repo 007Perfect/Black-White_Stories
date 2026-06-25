@@ -15,8 +15,8 @@ exports.login = async (req, res, next) => {
         // Improvement 3: JWT Cookie Migration
         res.cookie('jwt', token, {
             httpOnly: true,
-            secure: process.env.NODE_ENV === 'production',
-            sameSite: 'strict',
+            secure: true,
+            sameSite: 'none',
             maxAge: 5 * 24 * 60 * 60 * 1000 // 5 days
         });
 
