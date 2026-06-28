@@ -22,8 +22,10 @@ const Login = () => {
     try {
       await login(email, password);
       navigate('/admin/dashboard');
-    } catch {
-      setError('Invalid credentials');
+    } catch (err) {
+      console.error("Login failed:", err);
+      const msg = err.response?.data?.error || err.message || 'Invalid credentials';
+      setError(msg);
     }
   };
 

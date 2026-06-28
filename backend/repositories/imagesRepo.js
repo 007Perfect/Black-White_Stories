@@ -19,19 +19,53 @@ exports.findAll = async (limit, offset) => {
     let query = Image.find().populate('category').sort({ createdAt: -1 });
     
     if (limit !== undefined) {
+        const total = await Image.countDocuments();
+        const page = offset !== undefined ? Math.floor(offset / limit) + 1 : 1;
+        const pages = Math.ceil(total / limit);
+
         if (offset !== undefined) {
             query = query.skip(offset).limit(limit);
         } else {
             query = query.limit(limit);
         }
+        
+        const images = await query.exec();
+        return {
+            images: images.map(mapToOldFormat),
+            total,
+            page,
+            pages
+        };
     }
     
     const images = await query.exec();
     return images.map(mapToOldFormat);
 };
 
-exports.findByCategoryId = async (categoryId) => {
-    const images = await Image.find({ category: categoryId }).populate('category').sort({ createdAt: -1 });
+exports.findByCategoryId = async (categoryId, limit, offset) => {
+    let query = Image.find({ category: categoryId }).populate('category').sort({ createdAt: -1 });
+    
+    if (limit !== undefined) {
+        const total = await Image.countDocuments({ category: categoryId });
+        const page = offset !== undefined ? Math.floor(offset / limit) + 1 : 1;
+        const pages = Math.ceil(total / limit);
+
+        if (offset !== undefined) {
+            query = query.skip(offset).limit(limit);
+        } else {
+            query = query.limit(limit);
+        }
+        
+        const images = await query.exec();
+        return {
+            images: images.map(mapToOldFormat),
+            total,
+            page,
+            pages
+        };
+    }
+
+    const images = await query.exec();
     return images.map(mapToOldFormat);
 };
 

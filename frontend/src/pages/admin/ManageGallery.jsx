@@ -21,8 +21,8 @@ const ManageGallery = () => {
     const fetchImages = async () => {
       try {
         const res = await axios.get(`${import.meta.env.VITE_API_URL}/images?page=1&limit=20`);
-        setImages(res.data);
-        if (res.data.length < 20) setHasMore(false);
+        setImages(res.data.images);
+        if (page >= res.data.pages) setHasMore(false);
       } catch (err) {
         console.error("Failed to fetch images", err);
       }
@@ -47,9 +47,9 @@ const ManageGallery = () => {
     try {
       const nextPage = page + 1;
       const res = await axios.get(`${import.meta.env.VITE_API_URL}/images?page=${nextPage}&limit=20`);
-      setImages([...images, ...res.data]);
+      setImages([...images, ...res.data.images]);
       setPage(nextPage);
-      if (res.data.length < 20) setHasMore(false);
+      if (nextPage >= res.data.pages) setHasMore(false);
     } catch (err) {
       console.error("Failed to fetch more images", err);
     }

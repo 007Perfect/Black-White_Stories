@@ -83,7 +83,6 @@ const UploadImage = () => {
     }
 
     setIsUploading(true);
-    const token = localStorage.getItem('token');
 
     // Upload files sequentially to avoid overwhelming the server/Cloudinary
     for (let i = 0; i < files.length; i++) {
@@ -100,8 +99,7 @@ const UploadImage = () => {
       try {
         await axios.post(`${import.meta.env.VITE_API_URL}/images/upload`, formData, {
           headers: {
-            'Content-Type': 'multipart/form-data',
-            'Authorization': `Bearer ${token}`
+            'Content-Type': 'multipart/form-data'
           },
           onUploadProgress: (progressEvent) => {
             const percentCompleted = Math.round((progressEvent.loaded * 100) / progressEvent.total);

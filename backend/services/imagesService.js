@@ -9,7 +9,11 @@ exports.getAllImages = async (page, limit) => {
     return await imagesRepo.findAll();
 };
 
-exports.getImagesByCategory = async (categoryId) => {
+exports.getImagesByCategory = async (categoryId, page, limit) => {
+    if (page && limit) {
+        const offset = (page - 1) * limit;
+        return await imagesRepo.findByCategoryId(categoryId, parseInt(limit), parseInt(offset));
+    }
     return await imagesRepo.findByCategoryId(categoryId);
 };
 

@@ -15,21 +15,29 @@ const errorHandler = require('./middleware/errorHandler');
 dotenv.config();
 
 const app = express();
+app.set('trust proxy', 1);
 
 // Middleware
 app.use(helmet());
+const isProduction = process.env.NODE_ENV === 'production';
 const allowedOrigins = [
-    'http://localhost:5173',
+    !isProduction && 'http://localhost:5173',
     process.env.FRONTEND_URL,
     process.env.CORS_ORIGIN
 ].filter(Boolean);
 
 const corsOptions = {
     origin: function (origin, callback) {
-        if (!origin || allowedOrigins.includes(origin)) {
+        if (!origin && !isProduction) {
             callback(null, true);
         } else {
-            callback(new Error('Not allowed by CORS'));
+            const normalizedOrigin = origin ? origin.replace(/\/$/, '') : '';
+            const normalizedAllowed = allowedOrigins.map(o => o ? o.replace(/\/$/, '') : '');
+            if (normalizedAllowed.includes(normalizedOrigin)) {
+                callback(null, true);
+            } else {
+                callback(new Error('Not allowed by CORS'));
+            }
         }
     },
     optionsSuccessStatus: 200,
@@ -48,9 +56,32 @@ const limiter = rateLimit({
 });
 app.use('/api/', limiter);
 
+// Session for CSRF
+const session = require('express-session');
+app.use(session({
+    secret: process.env.JWT_SECRET || 'fallback_session_secret',
+    resave: false,
+    saveUninitialized: true,
+    cookie: {
+        secure: isProduction,
+        sameSite: isProduction ? 'none' : 'lax',
+        httpOnly: true
+    }
+}));
+
+// CSRF Protection
+const { csrfSync } = require('csrf-sync');
+const { csrfSynchronisedProtection, generateToken } = csrfSync({
+    getTokenFromRequest: (req) => req.headers['x-csrf-token'],
+});
+
 // Basic route
 app.get('/', (req, res) => {
     res.json({ message: 'StudioGallery API running' });
+});
+
+app.get('/api/csrf-token', (req, res) => {
+    res.json({ token: generateToken(req, true) });
 });
 
 // Import Routes
@@ -60,7 +91,11 @@ const imagesRoutes = require('./routes/images');
 const contactRoutes = require('./routes/contact');
 const dashboardRoutes = require('./routes/dashboard');
 
+// Apply CSRF protection to all state-changing routes
+app.use(csrfSynchronisedProtection);
+
 app.use('/api/auth', authRoutes);
+
 app.use('/api/categories', categoriesRoutes);
 app.use('/api/images', imagesRoutes);
 app.use('/api/contact', contactRoutes);
@@ -76,9 +111,14 @@ const startServer = async () => {
     try {
         await connectDB();
         
-        // Create default admin if not exists
-        const adminEmail = process.env.ADMIN_EMAIL || 'admin@blackandwhitestories.com';
-        const adminPassword = process.env.ADMIN_PASSWORD || 'adminpassword123';
+        // Create default admin if not exists (Securely)
+        if (!process.env.ADMIN_EMAIL || !process.env.ADMIN_PASSWORD) {
+            console.error('CRITICAL ERROR: ADMIN_EMAIL and ADMIN_PASSWORD must be defined in environment variables.');
+            process.exit(1);
+        }
+        
+        const adminEmail = process.env.ADMIN_EMAIL;
+        const adminPassword = process.env.ADMIN_PASSWORD;
         
         const existingAdmin = await Admin.findOne({ email: adminEmail });
         if (!existingAdmin) {

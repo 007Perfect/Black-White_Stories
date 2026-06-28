@@ -1,4 +1,5 @@
 const Category = require('../models/Category');
+const Image = require('../models/Image');
 
 exports.findAll = async () => {
     const categories = await Category.find().sort({ name: 1 });
@@ -54,6 +55,7 @@ exports.update = async (id, name, description) => {
 
 exports.deleteById = async (id) => {
     await Category.findByIdAndDelete(id);
+    await Image.updateMany({ category: id }, { $set: { category: null } });
 };
 
 exports.count = async () => {

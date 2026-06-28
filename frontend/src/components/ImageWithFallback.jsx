@@ -4,10 +4,7 @@ const ImageWithFallback = ({ src, fallbackSrc, alt, className, collectionName, s
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState(false);
 
-  // Apply Cloudinary optimization parameters if it's a Cloudinary URL
-  const optimizedSrc = src && typeof src === 'string' && src.includes('cloudinary.com') 
-    ? src.replace('/upload/', '/upload/f_auto,q_auto/')
-    : src;
+  const optimizedSrc = src;
 
   return (
     <>

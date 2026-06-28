@@ -70,11 +70,11 @@ const Navbar = () => {
           <div className="flex items-center md:hidden relative z-[60]">
             <button 
               onClick={() => setIsOpen(!isOpen)} 
-              className="text-background hover:text-accent focus:outline-none p-2 -mr-2"
+              className="text-background hover:text-accent focus:outline-none p-4 -mr-4 md:p-2 md:-mr-2"
               aria-expanded={isOpen}
               aria-label={isOpen ? "Close menu" : "Open menu"}
             >
-              {isOpen ? <X size={32} /> : <Menu size={32} />}
+              {isOpen ? <X size={36} /> : <Menu size={36} />}
             </button>
           </div>
         </div>

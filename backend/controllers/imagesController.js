@@ -12,7 +12,8 @@ exports.getAll = async (req, res, next) => {
 
 exports.getByCategory = async (req, res, next) => {
     try {
-        const images = await imagesService.getImagesByCategory(req.params.id);
+        const { page, limit } = req.query;
+        const images = await imagesService.getImagesByCategory(req.params.id, page, limit);
         res.json(images);
     } catch (err) {
         next(err);

@@ -74,8 +74,8 @@ const SkeletonCard = () => {
 };
 
 const Gallery = () => {
-  const [allImages, setAllImages] = useState([]);
   const [displayedImages, setDisplayedImages] = useState([]);
+  const [page, setPage] = useState(1);
   const [categories, setCategories] = useState([]);
   const [activeCategory, setActiveCategory] = useState('All');
   const [lightboxIndex, setLightboxIndex] = useState(-1);
@@ -101,21 +101,21 @@ const Gallery = () => {
       setLoading(true);
       try {
         const url = activeCategory === 'All' 
-          ? `${import.meta.env.VITE_API_URL}/images` 
-          : `${import.meta.env.VITE_API_URL}/images/category/${activeCategory}`;
+          ? `${import.meta.env.VITE_API_URL}/images?page=1&limit=${IMAGES_PER_PAGE}` 
+          : `${import.meta.env.VITE_API_URL}/images/category/${activeCategory}?page=1&limit=${IMAGES_PER_PAGE}`;
         const res = await axios.get(url);
         
         // Task 6: API Validation
-        const validImages = res.data.filter(img => img && img.image_url && img.public_id && (img.category_id || img.category_name));
+        const validImages = res.data.images.filter(img => img && img.image_url && img.cloudinary_public_id && (img.category_id || img.category_name));
         
-        // Task 5: Deduplication by public_id
+        // Task 5: Deduplication by cloudinary_public_id
         const uniqueImages = validImages.filter((img, index, self) => 
-          index === self.findIndex(i => i.public_id === img.public_id)
+          index === self.findIndex(i => i.cloudinary_public_id === img.cloudinary_public_id)
         );
 
-        setAllImages(uniqueImages);
-        setDisplayedImages(uniqueImages.slice(0, IMAGES_PER_PAGE));
-        setHasMore(uniqueImages.length > IMAGES_PER_PAGE);
+        setDisplayedImages(uniqueImages);
+        setPage(1);
+        setHasMore(1 < res.data.pages);
       } catch (err) {
         console.error("Error fetching images", err);
       } finally {
@@ -125,26 +125,36 @@ const Gallery = () => {
     fetchImages();
   }, [activeCategory]);
 
-  const fetchMoreData = () => {
-    if (displayedImages.length >= allImages.length) {
-      setHasMore(false);
-      return;
-    }
-    
-    // Simulate slight network delay for premium feel
-    setTimeout(() => {
-      const nextImages = allImages.slice(displayedImages.length, displayedImages.length + IMAGES_PER_PAGE);
-      setDisplayedImages(prev => [...prev, ...nextImages]);
-      if (displayedImages.length + nextImages.length >= allImages.length) {
+  const fetchMoreData = async () => {
+    try {
+      const nextPage = page + 1;
+      const url = activeCategory === 'All' 
+        ? `${import.meta.env.VITE_API_URL}/images?page=${nextPage}&limit=${IMAGES_PER_PAGE}` 
+        : `${import.meta.env.VITE_API_URL}/images/category/${activeCategory}?page=${nextPage}&limit=${IMAGES_PER_PAGE}`;
+      
+      const res = await axios.get(url);
+      
+      const validImages = res.data.images.filter(img => img && img.image_url && img.cloudinary_public_id && (img.category_id || img.category_name));
+      const uniqueImages = validImages.filter((img, index, self) => 
+        index === self.findIndex(i => i.cloudinary_public_id === img.cloudinary_public_id)
+      );
+
+      const newImages = uniqueImages.filter(img => !displayedImages.some(d => d.cloudinary_public_id === img.cloudinary_public_id));
+
+      setDisplayedImages(prev => [...prev, ...newImages]);
+      setPage(nextPage);
+      if (nextPage >= res.data.pages) {
         setHasMore(false);
       }
-    }, 800);
+    } catch (err) {
+      console.error("Error fetching more images", err);
+    }
   };
 
   const breakpointColumnsObj = {
     default: 3,
     1100: 2,
-    700: 1
+    700: 2
   };
 
   const slides = displayedImages.map(img => ({ src: img.image_url, description: img.caption }));
@@ -234,7 +244,7 @@ const Gallery = () => {
               <Masonry breakpointCols={breakpointColumnsObj} className="masonry-grid" columnClassName="masonry-grid_column">
                 {[1, 2, 3, 4, 5, 6].map(i => <SkeletonCard key={i} />)}
               </Masonry>
-            ) : allImages.length > 0 ? (
+            ) : displayedImages.length > 0 ? (
               <InfiniteScroll
                 dataLength={displayedImages.length}
                 next={fetchMoreData}

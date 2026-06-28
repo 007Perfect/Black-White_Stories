@@ -7,6 +7,34 @@ import axios from 'axios';
 // Ensure credentials are sent by default for JWT cookies
 axios.defaults.withCredentials = true;
 
+// CSRF Token Interceptor
+let csrfToken = null;
+axios.interceptors.request.use(async (config) => {
+  if (['post', 'put', 'delete', 'patch'].includes(config.method)) {
+    if (!csrfToken) {
+      try {
+        const res = await axios.get(`${import.meta.env.VITE_API_URL}/csrf-token`);
+        csrfToken = res.data.token;
+      } catch (err) {
+        console.error('Failed to fetch CSRF token', err);
+      }
+    }
+    if (csrfToken) {
+      config.headers['x-csrf-token'] = csrfToken;
+    }
+  }
+  return config;
+}, (error) => {
+  return Promise.reject(error);
+});
+
+axios.interceptors.response.use(response => response, async (error) => {
+  if (error.response && error.response.status === 403) {
+     csrfToken = null; 
+  }
+  return Promise.reject(error);
+});
+
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import SmoothScroll from './components/SmoothScroll';
